@@ -404,4 +404,10 @@ javascript:(function() {
 			index === self.findIndex((item) => item.name === obj.name)
 	);
 	tech.tech = techArray;
+	if (tech.defaultOrder) {
+        const have = new Set(tech.defaultOrder.map(x => x.name));
+        const i = tech.defaultOrder.findIndex(x => x.name === 'spherical harmonics');
+        const toAdd = t.slice().reverse().filter(x => !have.has(x.name));
+        tech.defaultOrder.splice(i === -1 ? tech.defaultOrder.length : i, 0, ...toAdd);
+    }
 })();
