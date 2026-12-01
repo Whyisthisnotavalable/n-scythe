@@ -814,9 +814,9 @@ javascript:(function() {
 			}
 		},
 		{
-			name: "polonium-210",
+			name: "plutonium-239",
 			descriptionFunction() {
-				return `gather <b>polonium-210</b> into spear<br>crouching <b>charges</b> a ball of polonium and <b class="color-f">energy</b>`
+				return `gather <b>plutonium-239</b> into spear<br>crouching <b>charges</b> a ball of polonium and <b class="color-f">energy</b>`
 			},
 			isGunTech: true,
 			maxCount: 1,
@@ -849,7 +849,7 @@ javascript:(function() {
 									this.radius += 1;
 									m.energy -= 0.001;
 								} else if(this.radius > 0) {
-									let angle = Math.atan2(b.guns[b.inventory[i]].constraint2.pointA.y - b.guns[b.inventory[i]].constraint1.bodyB.position.y, b.guns[b.inventory[i]].constraint2.pointA.x - b.guns[b.inventory[i]].constraint1.bodyB.position.x);
+									let angle = Math.atan2(b.guns[b.inventory[i]].constraint1.bodyB.position.y - b.guns[b.inventory[i]].bladeSegments[b.guns[b.inventory[i]].bladeSegments.length - 1].position.y, b.guns[b.inventory[i]].constraint1.bodyB.position.x - b.guns[b.inventory[i]].bladeSegments[b.guns[b.inventory[i]].bladeSegments.length - 1].position.x);
 								
 									const range = {
 										x: 5000 * Math.cos(angle),
@@ -1244,5 +1244,12 @@ javascript:(function() {
 			index === self.findIndex((item) => item.name === obj.name)
 		);
 	tech.tech = techArray;
+
+    if (tech.defaultOrder) {
+        const have = new Set(tech.defaultOrder.map(x => x.name));
+        const i = tech.defaultOrder.findIndex(x => x.name === 'spherical harmonics');
+        const toAdd = t.slice().reverse().filter(x => !have.has(x.name));
+        tech.defaultOrder.splice(i === -1 ? tech.defaultOrder.length : i, 0, ...toAdd);
+    }
 	console.log("%cSpear mod successfully installed", "color: crimson");
 })();
